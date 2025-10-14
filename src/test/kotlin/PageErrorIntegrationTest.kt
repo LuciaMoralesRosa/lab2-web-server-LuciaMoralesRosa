@@ -1,7 +1,6 @@
 package es.unizar.webeng.lab2.pageerrorintegrationtest
 
 import org.assertj.core.api.Assertions.assertThat
-import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.CsvSource
 import org.springframework.beans.factory.annotation.Autowired
@@ -58,10 +57,17 @@ class PageErrorIntegrationTest {
         "/,404,Page Not Found",
         "/test-500,500,Internal Server Error",
         "/test-generic-error,,Something Went Wrong",
-        "/test-505,,Something Went Wrong"
+        "/test-505,,Something Went Wrong",
     )
-    fun `error templates display correctly`(path: String, codeStr: String?, title: String) {
-        val headers = HttpHeaders().apply { accept = listOf(MediaType.TEXT_HTML) }
+    fun `error templates display correctly`(
+        path: String,
+        codeStr: String?,
+        title: String,
+    ) {
+        val headers =
+            HttpHeaders().apply {
+                accept = listOf(MediaType.TEXT_HTML)
+            }
         val entity = HttpEntity<String>(headers)
 
         val response =
@@ -69,7 +75,7 @@ class PageErrorIntegrationTest {
                 "http://localhost:$port$path",
                 HttpMethod.GET,
                 entity,
-                String::class.java
+                String::class.java,
             )
 
         val code = codeStr?.toIntOrNull()

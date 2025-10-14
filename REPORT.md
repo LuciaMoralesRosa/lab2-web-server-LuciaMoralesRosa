@@ -12,17 +12,25 @@ For the first task, custom HTML templates for errors were added. Specifically:
 - Developed `PageErrorIntegrationTest` to verify that each error template is returned correctly and contains the expected HTML content.
 - Added KDoc documentation for the controller and test classes to clarify their purpose and functionality.
 
+### Time Endpoint
+- Implemented `TimeController` and `TimeService` to provide the current server time via the `/time` endpoint following the given guide.
+- Created a `TimeDTO` data class for serializing the current time in JSON format following the given guide.
+- Added unit and integration tests:
+    - **Unit Test (`TimeControllerUnitTest`)**: Uses a mocked `TimeProvider` to verify that `TimeController` returns a predictable, fixed timestamp.
+    - **Integration Test (`TimeControllerIntegrationTest`)**: Uses `TestRestTemplate` to make an HTTP request to `/time` and validates the response status, content type, and that the returned timestamp is valid.
+
 
 ## Technical Decisions
 - **Spring Boot Integration**: Used `@RestController` and `ResponseStatusException` to simulate specific HTTP errors while leveraging Spring Boot’s error handling mechanism.
 - **Template Structure**: Chose to use simple HTML templates linked with a common CSS file to maintain a consistent look and feel across error pages.
-- **Integration Testing**: Used `TestRestTemplate` and `@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)` to perform end-to-end tests of error page rendering.
+- **Integration Testing**: Used `TestRestTemplate` and `@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)` to perform end-to-end tests of error page rendering and the `/time` endpoint.
+- **Unit Testing**: Used Mockito to mock `TimeProvider` in unit tests, allowing deterministic verification of controller logic without depending on system time.
 - **Custom Error Messages**: Designed meaningful messages and navigation buttons for users to improve user experience when an error occurs.
 
 ## Learning Outcomes
 - Learned how to replace Spring Boot’s default Whitelabel error page with custom templates.
 - Learned to simulate server-side and HTTP errors in a controlled environment for testing purposes.
-- Learned how to use parameterized tests on Spring Boot
+- Learned how to use parameterized tests on Spring Boot.
 
 ## AI Disclosure
 ### AI Tools Used
@@ -54,9 +62,12 @@ Other uses:
 #### Describe work done without AI assistance
 - Error page test code.
 - Error page test controller.
+- TimeController unit and integration tests.
 #### Your understanding and learning process
 - For error page testing, I started with a simple 404 test and then added custom templates for other HTTP errors
 (500, 505, and generic). ChatGPT suggested creating a dedicated TestErrorController to simulate these errors safely and
 later proposed refactoring the tests into a parameterized format to improve readability and reuse. After that, I
 reviewed how parameterized tests work in Spring Boot using [Baeldung’s guide](https://www.baeldung.com/parameterized-tests-junit-5)
 to fully understand their behavior and ensure proper implementation.
+- For the `/time` endpoint, I then wrote a unit test using Mockito to mock the `TimeProvider`, and an integration test 
+using `TestRestTemplate` to validate HTTP response, content type, and correct serialization of the `TimeDTO`.
