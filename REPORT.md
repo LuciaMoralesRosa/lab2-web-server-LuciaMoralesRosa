@@ -1,23 +1,62 @@
 # Lab 2 Web Server -- Project Report
 
 ## Description of Changes
-[Detailed description of all changes made]
+### Customize the Whitelabel Error Page
+For the first task, custom HTML templates for errors were added. Specifically:
+- Created separate HTML templates for:
+    - 404 Not Found (`404.html`)
+    - 500 Internal Server Error (`500.html`)
+    - Generic errors (e.g., 505 HTTP Version Not Supported, 418 I'm a teapot)
+- Added a global CSS stylesheet (`styles.css`) to provide consistent styling across all error pages, including typography, colors, spacing, and buttons.
+- Implemented `TestErrorController` with endpoints to simulate server errors (500), unsupported HTTP versions (505), and generic errors (418). These endpoints are used for integration testing.
+- Developed `PageErrorIntegrationTest` to verify that each error template is returned correctly and contains the expected HTML content.
+- Added KDoc documentation for the controller and test classes to clarify their purpose and functionality.
+
 
 ## Technical Decisions
-[Explanation of technical choices made]
+- **Spring Boot Integration**: Used `@RestController` and `ResponseStatusException` to simulate specific HTTP errors while leveraging Spring Boot’s error handling mechanism.
+- **Template Structure**: Chose to use simple HTML templates linked with a common CSS file to maintain a consistent look and feel across error pages.
+- **Integration Testing**: Used `TestRestTemplate` and `@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)` to perform end-to-end tests of error page rendering.
+- **Custom Error Messages**: Designed meaningful messages and navigation buttons for users to improve user experience when an error occurs.
 
 ## Learning Outcomes
-[What you learned from this assignment]
+- Learned how to replace Spring Boot’s default Whitelabel error page with custom templates.
+- Learned to simulate server-side and HTTP errors in a controlled environment for testing purposes.
+- Learned how to use parameterized tests on Spring Boot
 
 ## AI Disclosure
 ### AI Tools Used
-- [List specific AI tools used]
+- ChatGPT in temporary chat mode
 
 ### AI-Assisted Work
 - [Describe what was generated with AI assistance]
 - [Percentage of AI-assisted vs. original work]
 - [Any modifications made to AI-generated code]
 
+Code and Documentation Generation
+- HTML & CSS Templates: Generated HTML templates and CSS styles for custom error pages (≈90% AI-generated). 
+- KDoc Documentation: Created KDoc documentation for Kotlin classes and test methods (≈60% AI-generated, including multiple revisions and manual adjustments). 
+- English Review: Reviewed and refined English phrasing in code comments, documentation, and the project report (≈20% AI-generated after manual edits).
+
+Explaining Errors
+- Test Failures: Explained integration test failures and suggested possible fixes (≈10% of test code AI-generated; most explanations, limited code impact).
+- Build & Style Checks: Analyzed ./gradlew check output and interpreted style violations (AI provided guidance on fixes rather than generating code).
+
+Other uses:
+- Resource Guidance: Pointed to helpful external resources such as:
+  - [Baeldung Spring Boot Custom Error Page](https://www.baeldung.com/spring-boot-custom-error-page).
+  - [Spring Boot Testing Documentation](https://docs.spring.io/spring-boot/reference/web/servlet.html#web.servlet.spring-mvc.error-handling.error-pages).
+  - [Parametrized Tests](https://www.baeldung.com/parameterized-tests-junit-5).
+- Testing Strategy: Suggested creating a dedicated controller to simulate error scenarios.
+- Test Optimization: Recommended using parameterized tests in PageErrorIntegrationTest to reduce redundancy.
+
 ### Original Work
-- [Describe work done without AI assistance]
-- [Your understanding and learning process]
+#### Describe work done without AI assistance
+- Error page test code.
+- Error page test controller.
+#### Your understanding and learning process
+- For error page testing, I started with a simple 404 test and then added custom templates for other HTTP errors
+(500, 505, and generic). ChatGPT suggested creating a dedicated TestErrorController to simulate these errors safely and
+later proposed refactoring the tests into a parameterized format to improve readability and reuse. After that, I
+reviewed how parameterized tests work in Spring Boot using [Baeldung’s guide](https://www.baeldung.com/parameterized-tests-junit-5)
+to fully understand their behavior and ensure proper implementation.
