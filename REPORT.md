@@ -19,6 +19,10 @@ For the first task, custom HTML templates for errors were added. Specifically:
     - **Unit Test (`TimeControllerUnitTest`)**: Uses a mocked `TimeProvider` to verify that `TimeController` returns a predictable, fixed timestamp.
     - **Integration Test (`TimeControllerIntegrationTest`)**: Uses `TestRestTemplate` to make an HTTP request to `/time` and validates the response status, content type, and that the returned timestamp is valid.
 
+### Enable HTTP/2 and SSL Support
+- A self-signed certificate was created following the instructions from the script via WSL.
+- A PKCS12 keystore file containing both the certificate and the private key was generated, and the application.yml file was created.
+- After that, it was necessary to download an updated version of Curl that included nghttp2, and the manual verifications were successfully executed, producing the expected responses.
 
 ## Technical Decisions
 - **Spring Boot Integration**: Used `@RestController` and `ResponseStatusException` to simulate specific HTTP errors while leveraging Spring Boot’s error handling mechanism.
@@ -37,26 +41,22 @@ For the first task, custom HTML templates for errors were added. Specifically:
 - ChatGPT in temporary chat mode
 
 ### AI-Assisted Work
-- [Describe what was generated with AI assistance]
-- [Percentage of AI-assisted vs. original work]
-- [Any modifications made to AI-generated code]
+- Code and Documentation Generation
+  - HTML & CSS Templates: Generated HTML templates and CSS styles for custom error pages (≈90% AI-generated).
+  - KDoc Documentation: Created KDoc documentation for Kotlin classes and test methods (≈60% AI-generated, including multiple revisions and manual adjustments). 
+  - English Review: Reviewed and refined English phrasing in code comments, documentation, and the project report (≈20% AI-generated after manual edits).
 
-Code and Documentation Generation
-- HTML & CSS Templates: Generated HTML templates and CSS styles for custom error pages (≈90% AI-generated). 
-- KDoc Documentation: Created KDoc documentation for Kotlin classes and test methods (≈60% AI-generated, including multiple revisions and manual adjustments). 
-- English Review: Reviewed and refined English phrasing in code comments, documentation, and the project report (≈20% AI-generated after manual edits).
+- Explaining Errors
+  - Test Failures: Explained integration test failures and suggested possible fixes (≈10% of test code AI-generated; most explanations, limited code impact).
+  - Build & Style Checks: Analyzed ./gradlew check output and interpreted style violations (AI provided guidance on fixes rather than generating code).
 
-Explaining Errors
-- Test Failures: Explained integration test failures and suggested possible fixes (≈10% of test code AI-generated; most explanations, limited code impact).
-- Build & Style Checks: Analyzed ./gradlew check output and interpreted style violations (AI provided guidance on fixes rather than generating code).
-
-Other uses:
-- Resource Guidance: Pointed to helpful external resources such as:
-  - [Baeldung Spring Boot Custom Error Page](https://www.baeldung.com/spring-boot-custom-error-page).
-  - [Spring Boot Testing Documentation](https://docs.spring.io/spring-boot/reference/web/servlet.html#web.servlet.spring-mvc.error-handling.error-pages).
-  - [Parametrized Tests](https://www.baeldung.com/parameterized-tests-junit-5).
-- Testing Strategy: Suggested creating a dedicated controller to simulate error scenarios.
-- Test Optimization: Recommended using parameterized tests in PageErrorIntegrationTest to reduce redundancy.
+- Other uses:
+  - Resource Guidance: Pointed to helpful external resources such as:
+    - [Baeldung Spring Boot Custom Error Page](https://www.baeldung.com/spring-boot-custom-error-page).
+    - [Spring Boot Testing Documentation](https://docs.spring.io/spring-boot/reference/web/servlet.html#web.servlet.spring-mvc.error-handling.error-pages).
+    - [Parametrized Tests](https://www.baeldung.com/parameterized-tests-junit-5).
+  - Testing Strategy: Suggested creating a dedicated controller to simulate error scenarios.
+  - Test Optimization: Recommended using parameterized tests in PageErrorIntegrationTest to reduce redundancy.
 
 ### Original Work
 #### Describe work done without AI assistance
@@ -71,3 +71,8 @@ reviewed how parameterized tests work in Spring Boot using [Baeldung’s guide](
 to fully understand their behavior and ensure proper implementation.
 - For the `/time` endpoint, I then wrote a unit test using Mockito to mock the `TimeProvider`, and an integration test 
 using `TestRestTemplate` to validate HTTP response, content type, and correct serialization of the `TimeDTO`.
+- To enable HTTP/2 and SSL support, it was necessary to install a newer version of Curl, something I had never needed to do before. 
+During this process, I encountered an issue because my previous Curl version — which I didn’t want to remove — was located
+in the Windows/System directory. I wasn’t able to specify a different path for this variable, apparently because the system
+path takes precedence over user-defined paths. As a result, when performing the manual verifications, I had to use the
+full path to the new Curl version.
