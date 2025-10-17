@@ -1,4 +1,4 @@
-package es.unizar.webeng.lab2.pageerrorintegrationtest
+package es.unizar.webeng.lab2
 
 import es.unizar.webeng.lab2.TimeController
 import es.unizar.webeng.lab2.TimeProvider

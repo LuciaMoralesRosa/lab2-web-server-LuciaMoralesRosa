@@ -1,4 +1,4 @@
-package es.unizar.webeng.lab2.pageerrorintegrationtest
+package es.unizar.webeng.lab2
 
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.params.ParameterizedTest
@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.boot.test.web.client.TestRestTemplate
 import org.springframework.boot.test.web.server.LocalServerPort
+import org.springframework.context.annotation.Import
 import org.springframework.http.HttpEntity
 import org.springframework.http.HttpHeaders
 import org.springframework.http.HttpMethod
@@ -29,6 +30,7 @@ import org.springframework.http.MediaType
  * endpoints and error templates efficiently.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@Import(CustomTestConfig::class)
 class PageErrorIntegrationTest {
     @LocalServerPort
     private val port = 0
@@ -70,9 +72,11 @@ class PageErrorIntegrationTest {
             }
         val entity = HttpEntity<String>(headers)
 
+        val localhostUrl = "https://localhost:$port$path"
+
         val response =
             restTemplate.exchange(
-                "http://localhost:$port$path",
+                localhostUrl,
                 HttpMethod.GET,
                 entity,
                 String::class.java,

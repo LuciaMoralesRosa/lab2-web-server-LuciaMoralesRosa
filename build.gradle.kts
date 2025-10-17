@@ -26,6 +26,7 @@ dependencies {
 
     testImplementation(libs.spring.boot.starter.test)
     testImplementation("org.mockito.kotlin:mockito-kotlin:5.1.0")
+    testImplementation("org.apache.httpcomponents.client5:httpclient5:5.2.3")
 }
 
 tasks.withType<Test> {

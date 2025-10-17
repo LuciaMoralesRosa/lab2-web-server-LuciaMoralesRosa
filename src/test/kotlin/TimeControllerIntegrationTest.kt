@@ -1,12 +1,12 @@
-package es.unizar.webeng.lab2.pageerrorintegrationtest
+package es.unizar.webeng.lab2
 
-import es.unizar.webeng.lab2.TimeDTO
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.boot.test.web.client.TestRestTemplate
 import org.springframework.boot.test.web.server.LocalServerPort
+import org.springframework.context.annotation.Import
 import org.springframework.http.HttpStatus
 import java.time.LocalDateTime
 
@@ -17,6 +17,7 @@ import java.time.LocalDateTime
  * responds with HTTP 200 OK, and has the correct Content-Type header.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@Import(CustomTestConfig::class)
 class TimeControllerIntegrationTest {
     @LocalServerPort
     private val port = 0
@@ -37,7 +38,7 @@ class TimeControllerIntegrationTest {
     fun `time endpoint returns current time`() {
         val response =
             restTemplate.getForEntity(
-                "http://localhost:$port/time",
+                "https://localhost:$port/time",
                 TimeDTO::class.java,
             )
 
