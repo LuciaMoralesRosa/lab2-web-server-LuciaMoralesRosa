@@ -97,3 +97,21 @@ because the default `TestRestTemplate` did not trust the certificate. By creatin
 a `TestRestTemplate` to accept all SSL certificates, I learned how to adapt testing frameworks to secure environments. 
 This process taught me both the technical steps of configuring SSL in tests and the broader lesson of designing tests 
 that work under realistic security constraints without compromising the actual application’s security.
+
+## Issue with CI
+When pushing to the repository, the CI pipeline fails at the step:
+- Validate Gradle wrapper
+However, when running ./gradlew test locally, all tests pass successfully, and executing ./gradlew check also builds
+correctly without any issues. The Gradle setup has not been modified at any point, except for adding the necessary
+dependencies in the build.gradle file.
+
+I do not understand why the CI is failing, since the project builds and tests successfully in the local environment.
+
+### gradlew test
+![img.png](images/gradlew_test.png)
+
+### gradlew check
+![img.png](images/gradlew_check.png)
+
+### gradlew bootRun
+![img_2.png](images/gradlew_bootRun.png)
